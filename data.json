@@ -1,0 +1,551 @@
+{
+ "schema": 2,
+ "checked_at": "2026-12-18T08:42:31.993Z",
+ "window_days": 14,
+ "title": "Claude Code ra 7 bản trong tuần, MCP thêm sự kiện và tác vụ",
+ "update_notes": "File này do scripts/update.mjs cập nhật mỗi ngày qua GitHub Actions. Nguồn có 'track' được tự cập nhật phiên bản, ngày và ghi chú (ghi chú tự động lấy nguyên văn tiếng Anh từ changelog). Nguồn 'manual' và các mục highlights, action_items do người sửa tay. Ngày giờ lưu theo UTC.",
+ "highlights": [
+  {
+   "head": "Claude Code 2.1.352",
+   "text": "Thêm /code-review --stack (rà cả chuỗi nhánh xếp chồng), luật deny/ask theo từng tham số của công cụ MCP, tab nhiều repo trong /diff và fast mode trên Google Cloud."
+  },
+  {
+   "head": "SDK Python 2.21 / TypeScript 1.21",
+   "text": "Plugins và plugin marketplaces ra khỏi beta. Giá trị content_scan.reason đổi từ kebab-case sang snake_case, nên code so chuỗi cũ sẽ không khớp mà không báo lỗi."
+  },
+  {
+   "head": "MCP TypeScript SDK 2.6.0",
+   "text": "Thử nghiệm Events (SEP-3415: đăng ký sự kiện server qua poll, push hoặc webhook), Tasks cho công cụ chạy lâu, và Skills thành extension. Claude Code 2.1.349 cũng thêm đăng ký sự kiện MCP (beta)."
+  }
+ ],
+ "action_items": [
+  "Nếu bạn dùng gói trả phí sau proxy hoặc CA riêng: từ ngày 5/1/2027, Claude Code gửi một số yêu cầu tới đường dẫn dưới /v1/messages/, nên luật proxy cần khớp tiền tố /v1/messages (theo changelog 2.1.352).",
+  "Claude Code 2.1.347 có thay đổi phá vỡ: đặt CLAUDE_CONFIG_DIR thì ~/.claude/CLAUDE.md không còn được nạp; TLS từ chối chứng chỉ không đánh dấu là CA; luật Bash(rm *) không còn áp cho lệnh chạy qua xargs.",
+  "Agent SDK: từ bản tương đương Claude Code 2.1.347, lệnh Bash chỉ-đọc có cú pháp shell như $ hoặc ngoặc cần quyền của app hoặc luật allow cho Bash.",
+  "MCP TypeScript SDK 1.32.3: body nén nhận 415 trên route JSON của createMcpExpressApp, và ID luồng của EventStore đã đổi, nên client nên mở phiên mới sau khi nâng cấp."
+ ],
+ "sources": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "package": "@anthropic-ai/claude-code",
+   "registry": "npm",
+   "registry_url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
+   "changelog_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+   "latest": {
+    "version": "2.1.352",
+    "date": "2026-12-17T15:32:57.374Z"
+   },
+   "releases": [
+    [
+     "2.1.337",
+     "2026-12-04T17:10:04.750Z"
+    ],
+    [
+     "2.1.339",
+     "2026-12-07T19:41:41.406Z"
+    ],
+    [
+     "2.1.340",
+     "2026-12-08T20:08:00.173Z"
+    ],
+    [
+     "2.1.341",
+     "2026-12-09T18:20:46.534Z"
+    ],
+    [
+     "2.1.345",
+     "2026-12-10T19:01:30.239Z"
+    ],
+    [
+     "2.1.346",
+     "2026-12-11T18:45:41.515Z"
+    ],
+    [
+     "2.1.347",
+     "2026-12-14T17:01:17.947Z"
+    ],
+    [
+     "2.1.348",
+     "2026-12-15T17:10:04.356Z"
+    ],
+    [
+     "2.1.349",
+     "2026-12-16T15:17:50.010Z"
+    ],
+    [
+     "2.1.350",
+     "2026-12-16T19:16:30.877Z"
+    ],
+    [
+     "2.1.351",
+     "2026-12-16T22:48:43.441Z"
+    ],
+    [
+     "2.1.352",
+     "2026-12-17T15:32:57.374Z"
+    ]
+   ],
+   "notes": [
+    "2.1.352: /code-review --stack; luật deny/ask cho một tham số của công cụ MCP; /diff có tab cho từng repo; fast mode trên Claude Models trên Google Cloud.",
+    "2.1.349: đăng ký sự kiện từ MCP server (beta trên Pro, Max, Ultra); plugin Claude Platform tìm tài liệu API khi bạn code; số subagent chạy cùng lúc mặc định lên 64.",
+    "2.1.348: hook UserPromptSubmit nhận attachments; /code-review trên Opus 5.5 và Fable ẩn góp ý nhỏ, tìm lỗi bị sót.",
+    "2.1.347: /eval-builder (beta) để thử /code-review trên PR cũ; chặn rm thư mục home hoặc ổ đĩa; vài thay đổi phá vỡ về CLAUDE_CONFIG_DIR, TLS và luật Bash.",
+    "2.1.345: tiếp tục workflow bị dừng bằng phím p trong /workflows; /release-notes đổi tên thành /changelog.",
+    "2.1.340 và 2.1.341: lockedEffortLevel cho quản trị viên; lệnh trong sandbox mặc định không đọc thông tin đăng nhập SSH và cloud đã lưu."
+   ],
+   "track": {
+    "packages": [
+     [
+      "npm",
+      "@anthropic-ai/claude-code"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "sdk-python",
+   "name": "Anthropic SDK Python",
+   "package": "anthropic",
+   "registry": "PyPI",
+   "registry_url": "https://pypi.org/project/anthropic/",
+   "changelog_url": "https://github.com/anthropics/anthropic-sdk-python/blob/main/CHANGELOG.md",
+   "latest": {
+    "version": "2.22.0",
+    "date": "2026-12-16T16:42:59.399Z"
+   },
+   "releases": [
+    [
+     "2.18.0",
+     "2026-12-07T18:37:01.937Z"
+    ],
+    [
+     "2.19.0",
+     "2026-12-09T18:49:56.033Z"
+    ],
+    [
+     "2.20.0",
+     "2026-12-10T18:10:38.574Z"
+    ],
+    [
+     "2.21.0",
+     "2026-12-14T20:12:56.180Z"
+    ],
+    [
+     "2.22.0",
+     "2026-12-16T16:42:59.399Z"
+    ]
+   ],
+   "notes": [
+    "2.22.0: telemetry destinations ra khỏi beta (bỏ trường cũ, đọc delivery_health.traces); đếm token trên client Bedrock; API key có xuống dòng hoặc khoảng trắng ở cuối nay vẫn chạy.",
+    "2.21.0: plugins và plugin marketplaces ra khỏi beta, kèm đổi tên kiểu và content_scan.reason sang snake_case; messages.parse() nhận schema có type là danh sách.",
+    "2.20.0: lọc và nhóm báo cáo chi phí theo claude.ai Project và Project tag.",
+    "2.19.0: async tools (công cụ wait_20261101, capabilities.async_tools); stream im lặng 5 phút sẽ tự đóng; bỏ model Claude Mythos Preview đã ngừng."
+   ],
+   "track": {
+    "packages": [
+     [
+      "pypi",
+      "anthropic"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "sdk-typescript",
+   "name": "Anthropic SDK TypeScript",
+   "package": "@anthropic-ai/sdk",
+   "registry": "npm",
+   "registry_url": "https://www.npmjs.com/package/@anthropic-ai/sdk",
+   "changelog_url": "https://github.com/anthropics/anthropic-sdk-typescript/blob/main/CHANGELOG.md",
+   "latest": {
+    "version": "1.22.0",
+    "date": "2026-12-16T17:11:03.185Z"
+   },
+   "releases": [
+    [
+     "1.18.0",
+     "2026-12-07T18:44:52.173Z"
+    ],
+    [
+     "1.19.0",
+     "2026-12-09T18:57:25.503Z"
+    ],
+    [
+     "1.20.0",
+     "2026-12-10T18:18:07.822Z"
+    ],
+    [
+     "1.21.0",
+     "2026-12-14T20:20:50.200Z"
+    ],
+    [
+     "1.22.0",
+     "2026-12-16T17:11:03.185Z"
+    ]
+   ],
+   "notes": [
+    "1.22.0: cùng thay đổi API với Python 2.22.0; sửa client AWS dùng nhầm thông tin đăng nhập dự phòng thay cho profile đã đặt tên.",
+    "1.21.0: plugins ra khỏi beta; helper output format giữ đúng từ khoá của schema có type là danh sách (câu trả lời có thể khác trước); sửa nhiều lỗi của memory tool khi chạy song song.",
+    "1.20.0: timeout của request nay áp cả lúc đọc body; fetchOptions (proxy, chứng chỉ) áp cho cả request lấy token.",
+    "1.19.0: async tools và chính sách công cụ tuỳ chỉnh cho Managed Agents, giống Python 2.19.0."
+   ],
+   "track": {
+    "packages": [
+     [
+      "npm",
+      "@anthropic-ai/sdk"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "agent-sdk-ts",
+   "name": "Claude Agent SDK TypeScript",
+   "package": "@anthropic-ai/claude-agent-sdk",
+   "registry": "npm",
+   "registry_url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
+   "changelog_url": "https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md",
+   "latest": {
+    "version": "0.3.352",
+    "date": "2026-12-17T15:29:52.711Z"
+   },
+   "releases": [
+    [
+     "0.3.337",
+     "2026-12-04T17:11:02.188Z"
+    ],
+    [
+     "0.3.339",
+     "2026-12-07T19:44:32.287Z"
+    ],
+    [
+     "0.3.340",
+     "2026-12-08T20:09:49.410Z"
+    ],
+    [
+     "0.3.341",
+     "2026-12-09T18:21:44.667Z"
+    ],
+    [
+     "0.3.345",
+     "2026-12-10T19:03:29.983Z"
+    ],
+    [
+     "0.3.346",
+     "2026-12-11T18:48:29.482Z"
+    ],
+    [
+     "0.3.347",
+     "2026-12-14T17:04:06.446Z"
+    ],
+    [
+     "0.3.348",
+     "2026-12-15T17:16:04.516Z"
+    ],
+    [
+     "0.3.349",
+     "2026-12-16T15:21:18.649Z"
+    ],
+    [
+     "0.3.350",
+     "2026-12-16T19:17:28.857Z"
+    ],
+    [
+     "0.3.351",
+     "2026-12-16T22:48:10.364Z"
+    ],
+    [
+     "0.3.352",
+     "2026-12-17T15:29:52.711Z"
+    ]
+   ],
+   "notes": [
+    "Đi cùng số phiên bản với Claude Code (0.3.352 tương ứng 2.1.352).",
+    "0.3.352: fast mode trên Google Cloud qua settings; sửa result chỉ giữ khối văn bản cuối; renameSession, tagSession, deleteSession trả lỗi có code SESSION_NOT_FOUND.",
+    "0.3.349: query(), startup() và prewarm() sao chép options khi gửi, nên sửa object sau đó không còn tác dụng; setMcpServers báo lỗi rõ cho server cấu hình sai.",
+    "0.3.348: UserPromptSubmitHookInput có attachments; SDKAPIRetryMessage có trường usage_limit."
+   ],
+   "track": {
+    "packages": [
+     [
+      "npm",
+      "@anthropic-ai/claude-agent-sdk"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "agent-sdk-python",
+   "name": "Claude Agent SDK Python",
+   "package": "claude-agent-sdk",
+   "registry": "PyPI",
+   "registry_url": "https://pypi.org/project/claude-agent-sdk/",
+   "changelog_url": "https://github.com/anthropics/claude-agent-sdk-python/blob/main/CHANGELOG.md",
+   "latest": {
+    "version": "0.2.199",
+    "date": "2026-12-17T19:26:13.881Z"
+   },
+   "releases": [
+    [
+     "0.2.190",
+     "2026-12-04T20:31:11.184Z"
+    ],
+    [
+     "0.2.191",
+     "2026-12-10T16:56:13.731Z"
+    ],
+    [
+     "0.2.192",
+     "2026-12-11T09:13:35.668Z"
+    ],
+    [
+     "0.2.193",
+     "2026-12-11T20:40:13.859Z"
+    ],
+    [
+     "0.2.194",
+     "2026-12-15T00:07:24.113Z"
+    ],
+    [
+     "0.2.195",
+     "2026-12-15T21:00:34.541Z"
+    ],
+    [
+     "0.2.196",
+     "2026-12-16T19:06:31.782Z"
+    ],
+    [
+     "0.2.197",
+     "2026-12-16T20:28:35.936Z"
+    ],
+    [
+     "0.2.198",
+     "2026-12-16T23:57:56.191Z"
+    ],
+    [
+     "0.2.199",
+     "2026-12-17T19:26:13.881Z"
+    ]
+   ],
+   "notes": [
+    "0.2.194: tuỳ chọn wait_for_background_agents để không mất kết quả của sub-agent chạy nền; tuỳ chọn ask_when_auto_mode_cannot_check chuyển lệnh cho can_use_tool khi auto mode không kiểm tra được.",
+    "0.2.194 cũng sửa lỗi ClosedResourceError khi disconnect() giữa vòng đọc tin nhắn."
+   ],
+   "caveat": "CHANGELOG.md mới ghi tới 0.2.194; PyPI đã có tới 0.2.199 nên nội dung các bản 0.2.195 đến 0.2.199 chưa xem được.",
+   "track": {
+    "packages": [
+     [
+      "pypi",
+      "claude-agent-sdk"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/anthropics/claude-agent-sdk-python/main/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "mcp-typescript",
+   "name": "MCP TypeScript SDK",
+   "package": "@modelcontextprotocol/sdk (v1) và @modelcontextprotocol/server, client (v2)",
+   "registry": "npm",
+   "registry_url": "https://www.npmjs.com/package/@modelcontextprotocol/server",
+   "changelog_url": "https://github.com/modelcontextprotocol/typescript-sdk/releases",
+   "latest": {
+    "version": "2.6.0",
+    "date": "2026-12-17T18:55:56.646Z"
+   },
+   "releases": [
+    [
+     "2.5.0",
+     "2026-12-08T15:41:51.580Z"
+    ],
+    [
+     "1.32.3",
+     "2026-12-17T18:51:28.171Z"
+    ],
+    [
+     "2.6.0",
+     "2026-12-17T18:55:56.646Z"
+    ]
+   ],
+   "notes": [
+    "2.6.0 (thử nghiệm): Events theo SEP-3415, Tasks extension cho công cụ trả về tác vụ để client hỏi lại, Skills chuyển thành extension (attach() bị đánh dấu deprecated).",
+    "2.6.0: client nay gửi header Mcp-Name cho các lệnh events, server yêu cầu header này trên giao thức 2026-07-28, nên nâng cấp client trước server.",
+    "1.32.3 (nhánh v1): body nén nhận 415; ID luồng của EventStore đổi; lỗi kiểm tra giao thức ngắn hơn."
+   ],
+   "track": {
+    "packages": [
+     [
+      "npm",
+      "@modelcontextprotocol/server"
+     ],
+     [
+      "npm",
+      "@modelcontextprotocol/sdk"
+     ]
+    ],
+    "changelog_raw": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/packages/server/CHANGELOG.md"
+   }
+  },
+  {
+   "id": "mcp-python",
+   "name": "MCP Python SDK",
+   "package": "mcp",
+   "registry": "PyPI",
+   "registry_url": "https://pypi.org/project/mcp/",
+   "changelog_url": "https://github.com/modelcontextprotocol/python-sdk/releases",
+   "latest": {
+    "version": "2.3.0",
+    "date": "2026-10-02T22:06:52.119Z"
+   },
+   "releases": [],
+   "notes": [
+    "Không có bản mới trong 14 ngày qua."
+   ],
+   "track": {
+    "packages": [
+     [
+      "pypi",
+      "mcp"
+     ]
+    ],
+    "changelog_raw": null
+   }
+  },
+  {
+   "id": "anthropic-news",
+   "name": "Tin tức Anthropic",
+   "package": "anthropic.com/news",
+   "registry": "web",
+   "registry_url": "https://www.anthropic.com/news",
+   "changelog_url": "https://www.anthropic.com/news",
+   "latest": {
+    "version": "Claude Conjectures",
+    "date": "2026-12-17T00:00:00Z"
+   },
+   "releases": [
+    [
+     "Measuring model capabilities",
+     "2026-12-04T00:00:00Z"
+    ],
+    [
+     "Tuyên bố chung về mật mã",
+     "2026-12-05T00:00:00Z"
+    ],
+    [
+     "Cập nhật Risk Report",
+     "2026-12-10T00:00:00Z"
+    ],
+    [
+     "Claude Conjectures",
+     "2026-12-17T00:00:00Z"
+    ]
+   ],
+   "notes": [
+    "17/12: Claude Conjectures, danh mục mở các giả thuyết khoa học Claude tìm ra trong dữ liệu sinh học công khai, kèm quỹ tài trợ.",
+    "10/12: cập nhật hai đánh giá rủi ro trong Risk Report tháng 8.",
+    "5/12: tuyên bố chung với OpenAI về tiến bộ trong mật mã học và chuẩn hậu lượng tử.",
+    "Không có bài ra mắt model mới trong 14 ngày; gần nhất là Claude Fable 5.2 và Mythos 5.2 ngày 9/11."
+   ],
+   "manual": true
+  }
+ ],
+ "checks": [
+  {
+   "name": "Claude Code",
+   "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Anthropic SDK Python",
+   "url": "https://pypi.org/project/anthropic/",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Anthropic SDK TypeScript",
+   "url": "https://www.npmjs.com/package/@anthropic-ai/sdk",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Claude Agent SDK TypeScript",
+   "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Claude Agent SDK Python",
+   "url": "https://pypi.org/project/claude-agent-sdk/",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "MCP TypeScript SDK",
+   "url": "https://www.npmjs.com/package/@modelcontextprotocol/server",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "MCP Python SDK",
+   "url": "https://pypi.org/project/mcp/",
+   "ok": true,
+   "why": "không có bản mới",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Trang trạng thái (reset)",
+   "url": "https://status.claude.com/api/v2/incidents.json",
+   "ok": true,
+   "why": "sẽ đọc ở lần chạy đầu trên GitHub",
+   "checked_at": "2026-12-18T08:42:31.993Z"
+  },
+  {
+   "name": "Trang releases của MCP TypeScript SDK",
+   "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases",
+   "ok": true,
+   "checked_at": "2026-12-18T08:35:00Z",
+   "manual": true
+  },
+  {
+   "name": "Tin tức Anthropic",
+   "url": "https://www.anthropic.com/news",
+   "ok": true,
+   "checked_at": "2026-12-18T08:35:00Z",
+   "manual": true
+  },
+  {
+   "name": "Release notes của Claude Platform (API)",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview",
+   "ok": false,
+   "why": "Trình duyệt của mình không mở được trang này",
+   "checked_at": "2026-12-18T08:35:00Z",
+   "manual": true
+  },
+  {
+   "name": "Đặc tả MCP",
+   "url": "https://modelcontextprotocol.io",
+   "ok": false,
+   "why": "Không tải được từ môi trường của mình",
+   "checked_at": "2026-12-18T08:35:00Z",
+   "manual": true
+  }
+ ],
+ "history": [],
+ "resets": {
+  "checked_from": "https://status.claude.com/api/v2/incidents.json",
+  "found": [],
+  "note": "Tìm chữ reset hoặc usage limit trong các sự cố trên trang trạng thái 30 ngày gần nhất. Bài trên X (@claudeai) chưa tự đọc được, xem tay tại x.com/claudeai."
+ }
+}

@@ -1,0 +1,46 @@
+name: Cập nhật bản phát hành Claude
+
+on:
+  schedule:
+    - cron: "44 1 * * *"   # 8:44 sáng giờ Việt Nam, mỗi ngày một lần
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths-ignore: ["data.json"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-watch
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Đọc npm, PyPI, changelog và trang trạng thái
+        run: node scripts/update.mjs
+      - name: Lưu data.json nếu có thay đổi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Cập nhật dữ liệu $(date -u +%Y-%m-%d)"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
