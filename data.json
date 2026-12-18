@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "checked_at": "2026-12-18T08:48:02.056Z",
+ "checked_at": "2026-12-18T08:49:47.408Z",
  "window_days": 14,
  "title": "Claude Code ra 7 bản trong tuần, MCP thêm sự kiện và tác vụ",
  "update_notes": "File này do scripts/update.mjs cập nhật mỗi ngày qua GitHub Actions. Nguồn có 'track' được tự cập nhật phiên bản, ngày và ghi chú (ghi chú tự động lấy nguyên văn tiếng Anh từ changelog). Nguồn 'manual' và các mục highlights, action_items do người sửa tay. Ngày giờ lưu theo UTC.",
@@ -460,56 +460,56 @@
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Anthropic SDK Python",
    "url": "https://pypi.org/project/anthropic/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Anthropic SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/sdk",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Claude Agent SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Claude Agent SDK Python",
    "url": "https://pypi.org/project/claude-agent-sdk/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "MCP TypeScript SDK",
    "url": "https://www.npmjs.com/package/@modelcontextprotocol/server",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "MCP Python SDK",
    "url": "https://pypi.org/project/mcp/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Trang trạng thái (reset)",
    "url": "https://status.claude.com/api/v2/incidents.json",
    "ok": true,
    "why": "không thấy thông báo reset",
-   "checked_at": "2026-12-18T08:48:02.056Z"
+   "checked_at": "2026-12-18T08:49:47.408Z"
   },
   {
    "name": "Trang releases của MCP TypeScript SDK",
