@@ -3,7 +3,7 @@
 // và dò thông báo reset giới hạn dùng trên trang trạng thái. Không cần thư viện ngoài (Node 20+).
 // Nhẹ nhàng với các máy chủ: mỗi nguồn gọi một lần, có thời gian chờ, không thử lại liên tục.
 import { readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,7 +24,7 @@ async function get(url, kind = 'json') {
   return kind === 'json' ? res.json() : res.text();
 }
 
-const cmpVer = (a, b) => {
+export const cmpVer = (a, b) => {
   const pa = String(a).split(/[.+-]/).map((x) => (isNaN(+x) ? x : +x));
   const pb = String(b).split(/[.+-]/).map((x) => (isNaN(+x) ? x : +x));
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -35,7 +35,7 @@ const cmpVer = (a, b) => {
   }
   return 0;
 };
-const isPre = (v) => /[a-z]/i.test(String(v).replace(/^v/, ''));
+export const isPre = (v) => /[a-z]/i.test(String(v).replace(/^v/, ''));
 
 async function npmInfo(pkg) {
   const j = await get(`https://registry.npmjs.org/${pkg.replace('/', '%2F')}`);
@@ -57,7 +57,7 @@ async function pypiInfo(pkg) {
 }
 
 // Lấy các gạch đầu dòng đầu tiên của mục "## <ver>" hoặc "## [<ver>]" trong changelog.
-function notesFor(md, ver, max = 5) {
+export function notesFor(md, ver, max = 5) {
   const lines = md.split('\n');
   const esc = ver.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const head = new RegExp(`^##\\s+\\[?v?${esc}\\]?(\\s|\\(|$)`);
@@ -167,4 +167,7 @@ async function main() {
   console.log(checks.map((c) => `${c.ok ? 'OK ' : 'LỖI'} ${c.name}: ${c.why}`).join('\n'));
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// Chỉ chạy khi gọi trực tiếp (node scripts/update.mjs), không chạy khi kiểm thử import vào.
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}

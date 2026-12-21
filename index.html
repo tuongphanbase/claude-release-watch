@@ -43,7 +43,7 @@ h2{font-size:16px;font-weight:600;margin:28px 0 8px;display:flex;align-items:cen
 .flash.ok{border-color:var(--success);color:var(--fg);background:color-mix(in srgb,var(--success) 10%,transparent)}
 .flash.warn{border-color:var(--attention);background:color-mix(in srgb,var(--attention) 10%,transparent)}
 .flash.err{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
 .card .box-head{align-items:center}
 .label{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:0 8px;
   font-size:12px;font-weight:500;color:var(--muted)}
@@ -130,7 +130,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--border);padd
 
   function render(d){
     $('sub').innerHTML = `Kiểm tra lần cuối ${esc(fTime(d.checked_at))} · ${esc(d.title || '')}`;
-    if (d.last_changes && d.last_changes.items?.length) {
+    if (d.last_changes && d.last_changes.items?.length && Date.now() - Date.parse(d.last_changes.at) < 7 * 864e5) {
       $('banner').innerHTML = `<div class="flash ok"><b>Bản mới phát hiện ${esc(ago(d.last_changes.at))}:</b> ${d.last_changes.items.map(esc).join(', ')}</div>`;
     }
     const stale = (Date.now() - Date.parse(d.checked_at)) / 864e5;
@@ -154,7 +154,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--border);padd
         const vs = by[k];
         if (!vs) return '<td></td>';
         const cls = 'dot' + (k === latestDay && vs.includes(s.latest.version) ? ' new' : '') + (vs.length > 1 ? ' n2' : '');
-        return `<td title="${esc(vs.join(', '))}"><span class="${cls}"></span></td>`;
+        return `<td title="${esc(vs.join(', '))}"><span class="${cls}" role="img" aria-label="${esc(s.name + ' ' + vs.join(', '))}"></span></td>`;
       }).join('') + '</tr>';
     }
     $('tl').innerHTML = tl;

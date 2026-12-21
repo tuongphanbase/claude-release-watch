@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Kiểm thử script
+        run: node --test test/*.test.mjs
       - name: Đọc npm, PyPI, changelog và trang trạng thái
         run: node scripts/update.mjs
       - name: Lưu data.json nếu có thay đổi
@@ -36,8 +38,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || git commit -m "Cập nhật dữ liệu $(date -u +%Y-%m-%d)"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Cập nhật dữ liệu $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
