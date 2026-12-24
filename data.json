@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "checked_at": "2026-12-23T07:51:42.213Z",
+ "checked_at": "2026-12-24T07:53:27.060Z",
  "window_days": 14,
  "title": "Claude Code ra 7 bản trong tuần, MCP thêm sự kiện và tác vụ",
  "update_notes": "File này do scripts/update.mjs cập nhật mỗi ngày qua GitHub Actions. Nguồn có 'track' được tự cập nhật phiên bản, ngày và ghi chú (ghi chú tự động lấy nguyên văn tiếng Anh từ changelog). Nguồn 'manual' và các mục highlights, action_items do người sửa tay. Ngày giờ lưu theo UTC.",
@@ -33,14 +33,10 @@
    "registry_url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
    "changelog_url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
    "latest": {
-    "version": "2.1.357",
-    "date": "2026-12-23T02:55:03.622Z"
+    "version": "2.1.358",
+    "date": "2026-12-24T03:45:46.127Z"
    },
    "releases": [
-    [
-     "2.1.341",
-     "2026-12-09T18:20:46.534Z"
-    ],
     [
      "2.1.345",
      "2026-12-10T19:01:30.239Z"
@@ -92,10 +88,14 @@
     [
      "2.1.357",
      "2026-12-23T02:55:03.622Z"
+    ],
+    [
+     "2.1.358",
+     "2026-12-24T03:45:46.127Z"
     ]
    ],
    "notes": [
-    "2.1.357: Bug fixes and reliability improvements"
+    "2.1.358: Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing"
    ],
    "track": {
     "packages": [
@@ -119,10 +119,6 @@
     "date": "2026-12-22T18:33:59.467Z"
    },
    "releases": [
-    [
-     "2.19.0",
-     "2026-12-09T18:49:56.033Z"
-    ],
     [
      "2.20.0",
      "2026-12-10T18:10:38.574Z"
@@ -178,10 +174,6 @@
    },
    "releases": [
     [
-     "1.19.0",
-     "2026-12-09T18:57:25.503Z"
-    ],
-    [
      "1.20.0",
      "2026-12-10T18:18:07.822Z"
     ],
@@ -231,14 +223,10 @@
    "registry_url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
    "changelog_url": "https://github.com/anthropics/claude-agent-sdk-typescript/blob/main/CHANGELOG.md",
    "latest": {
-    "version": "0.3.357",
-    "date": "2026-12-23T02:55:00.529Z"
+    "version": "0.3.358",
+    "date": "2026-12-24T03:48:44.120Z"
    },
    "releases": [
-    [
-     "0.3.341",
-     "2026-12-09T18:21:44.667Z"
-    ],
     [
      "0.3.345",
      "2026-12-10T19:03:29.983Z"
@@ -290,10 +278,14 @@
     [
      "0.3.357",
      "2026-12-23T02:55:00.529Z"
+    ],
+    [
+     "0.3.358",
+     "2026-12-24T03:48:44.120Z"
     ]
    ],
    "notes": [
-    "0.3.357: Updated to parity with Claude Code v2.1.357"
+    "0.3.358: Updated to parity with Claude Code v2.1.358"
    ],
    "track": {
     "packages": [
@@ -313,8 +305,8 @@
    "registry_url": "https://pypi.org/project/claude-agent-sdk/",
    "changelog_url": "https://github.com/anthropics/claude-agent-sdk-python/blob/main/CHANGELOG.md",
    "latest": {
-    "version": "0.2.204",
-    "date": "2026-12-23T03:46:34.300Z"
+    "version": "0.2.205",
+    "date": "2026-12-24T04:37:32.482Z"
    },
    "releases": [
     [
@@ -372,10 +364,14 @@
     [
      "0.2.204",
      "2026-12-23T03:46:34.300Z"
+    ],
+    [
+     "0.2.205",
+     "2026-12-24T04:37:32.482Z"
     ]
    ],
    "notes": [
-    "0.2.204: changelog chưa có mục cho bản này, xem trang changelog."
+    "0.2.205: changelog chưa có mục cho bản này, xem trang changelog."
    ],
    "caveat": "CHANGELOG.md mới ghi tới 0.2.194; PyPI đã có tới 0.2.199 nên nội dung các bản 0.2.195 đến 0.2.199 chưa xem được.",
    "track": {
@@ -505,57 +501,57 @@
    "name": "Claude Code",
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
    "ok": true,
-   "why": "bản mới 2.1.357",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "bản mới 2.1.358",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Anthropic SDK Python",
    "url": "https://pypi.org/project/anthropic/",
    "ok": true,
-   "why": "bản mới 2.25.0",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "không có bản mới",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Anthropic SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/sdk",
    "ok": true,
-   "why": "bản mới 1.25.0",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "không có bản mới",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Claude Agent SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
    "ok": true,
-   "why": "bản mới 0.3.357",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "bản mới 0.3.358",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Claude Agent SDK Python",
    "url": "https://pypi.org/project/claude-agent-sdk/",
    "ok": true,
-   "why": "bản mới 0.2.204",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "bản mới 0.2.205",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "MCP TypeScript SDK",
    "url": "https://www.npmjs.com/package/@modelcontextprotocol/server",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "MCP Python SDK",
    "url": "https://pypi.org/project/mcp/",
    "ok": true,
-   "why": "bản mới 2.4.1",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "why": "không có bản mới",
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Trang trạng thái (reset)",
    "url": "https://status.claude.com/api/v2/incidents.json",
    "ok": true,
    "why": "không thấy thông báo reset",
-   "checked_at": "2026-12-23T07:51:42.213Z"
+   "checked_at": "2026-12-24T07:53:27.060Z"
   },
   {
    "name": "Trang releases của MCP TypeScript SDK",
@@ -589,6 +585,24 @@
   }
  ],
  "history": [
+  {
+   "source": "agent-sdk-python",
+   "from": "0.2.204",
+   "to": "0.2.205",
+   "seen_at": "2026-12-24T07:53:27.060Z"
+  },
+  {
+   "source": "agent-sdk-ts",
+   "from": "0.3.357",
+   "to": "0.3.358",
+   "seen_at": "2026-12-24T07:53:27.060Z"
+  },
+  {
+   "source": "claude-code",
+   "from": "2.1.357",
+   "to": "2.1.358",
+   "seen_at": "2026-12-24T07:53:27.060Z"
+  },
   {
    "source": "mcp-python",
    "from": "2.4.0",
@@ -698,14 +712,11 @@
   "note": "Tìm chữ reset hoặc usage limit trong các sự cố trên trang trạng thái 30 ngày gần nhất. Bài trên X (@claudeai) chưa tự đọc được, xem tay tại x.com/claudeai."
  },
  "last_changes": {
-  "at": "2026-12-23T07:51:42.213Z",
+  "at": "2026-12-24T07:53:27.060Z",
   "items": [
-   "Claude Code 2.1.357",
-   "Anthropic SDK Python 2.25.0",
-   "Anthropic SDK TypeScript 1.25.0",
-   "Claude Agent SDK TypeScript 0.3.357",
-   "Claude Agent SDK Python 0.2.204",
-   "MCP Python SDK 2.4.1"
+   "Claude Code 2.1.358",
+   "Claude Agent SDK TypeScript 0.3.358",
+   "Claude Agent SDK Python 0.2.205"
   ]
  }
 }
