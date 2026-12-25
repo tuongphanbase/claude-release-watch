@@ -1,5 +1,7 @@
 # claude-release-watch
 
+Trang web: https://tuongphanbase.github.io/claude-release-watch/
+
 Trang theo dõi bản phát hành của Claude: Claude Code, Anthropic SDK (Python, TypeScript), Claude Agent SDK (Python, TypeScript), MCP SDK (Python, TypeScript) và tin tức Anthropic. Có thêm mục dò thông báo reset giới hạn dùng trên trang trạng thái.
 
 ## Gồm những gì
