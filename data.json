@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "checked_at": "2026-12-28T08:51:47.230Z",
+ "checked_at": "2026-12-29T08:50:11.849Z",
  "window_days": 14,
  "title": "Claude Code ra 7 bản trong tuần, MCP thêm sự kiện và tác vụ",
  "update_notes": "File này do scripts/update.mjs cập nhật mỗi ngày qua GitHub Actions. Nguồn có 'track' được tự cập nhật phiên bản, ngày và ghi chú (ghi chú tự động lấy nguyên văn tiếng Anh từ changelog). Nguồn 'manual' và các mục highlights, action_items do người sửa tay. Ngày giờ lưu theo UTC.",
@@ -37,10 +37,6 @@
     "date": "2026-12-24T03:45:46.127Z"
    },
    "releases": [
-    [
-     "2.1.347",
-     "2026-12-14T17:01:17.947Z"
-    ],
     [
      "2.1.348",
      "2026-12-15T17:10:04.356Z"
@@ -112,10 +108,6 @@
    },
    "releases": [
     [
-     "2.21.0",
-     "2026-12-14T20:12:56.180Z"
-    ],
-    [
      "2.22.0",
      "2026-12-16T16:42:59.399Z"
     ],
@@ -162,10 +154,6 @@
    },
    "releases": [
     [
-     "1.21.0",
-     "2026-12-14T20:20:50.200Z"
-    ],
-    [
      "1.22.0",
      "2026-12-16T17:11:03.185Z"
     ],
@@ -211,10 +199,6 @@
     "date": "2026-12-24T03:48:44.120Z"
    },
    "releases": [
-    [
-     "0.3.347",
-     "2026-12-14T17:04:06.446Z"
-    ],
     [
      "0.3.348",
      "2026-12-15T17:16:04.516Z"
@@ -285,10 +269,6 @@
     "date": "2026-12-24T04:37:32.482Z"
    },
    "releases": [
-    [
-     "0.2.194",
-     "2026-12-15T00:07:24.113Z"
-    ],
     [
      "0.2.195",
      "2026-12-15T21:00:34.541Z"
@@ -466,56 +446,56 @@
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Anthropic SDK Python",
    "url": "https://pypi.org/project/anthropic/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Anthropic SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/sdk",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Claude Agent SDK TypeScript",
    "url": "https://www.npmjs.com/package/@anthropic-ai/claude-agent-sdk",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Claude Agent SDK Python",
    "url": "https://pypi.org/project/claude-agent-sdk/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "MCP TypeScript SDK",
    "url": "https://www.npmjs.com/package/@modelcontextprotocol/server",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "MCP Python SDK",
    "url": "https://pypi.org/project/mcp/",
    "ok": true,
    "why": "không có bản mới",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Trang trạng thái (reset)",
    "url": "https://status.claude.com/api/v2/incidents.json",
    "ok": true,
    "why": "không thấy thông báo reset",
-   "checked_at": "2026-12-28T08:51:47.230Z"
+   "checked_at": "2026-12-29T08:50:11.849Z"
   },
   {
    "name": "Trang releases của MCP TypeScript SDK",
